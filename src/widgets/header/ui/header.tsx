@@ -3,8 +3,8 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
-import { getBookingLoginPath, ROUTE_PATH } from '@/app-layer/config/routes';
-import { Role } from '@/generated/prisma/enums';
+import { ROLE_HOME, ROUTE_PATH } from '@/app-layer/config/routes';
+import { Role } from '@/entities/user';
 import { IconsArray } from '@/shared/enums/icons';
 import { usePathname } from '@/shared/lib/i18n/navigation';
 import { Icon } from '@/shared/ui/icon';
@@ -26,7 +26,6 @@ export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }
   const menuId = useId();
   const isClient = account?.role === Role.client;
   const isStaff = account && !isClient;
-  const bookingHref = isClient ? ROUTE_PATH.booking : getBookingLoginPath();
 
   useEffect(() => {
     menuRef.current?.close();
@@ -59,18 +58,24 @@ export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }
               {common(title)}
             </ULink>
           ))}
-          {!isStaff && (
-            <ULink href={isClient ? ROUTE_PATH.account : ROUTE_PATH.login} className="w-fit">
-              {isClient
-                ? (
-                    <>
-                      <span className="t:hidden">{t('accountShort')}</span>
-                      <span className="hidden t:inline">{t('account')}</span>
-                    </>
-                  )
-                : t('login')}
-            </ULink>
-          )}
+          {isStaff
+            ? (
+                <ULink href={ROLE_HOME[account.role]} className="w-fit">
+                  {t(account.role)}
+                </ULink>
+              )
+            : (
+                <ULink href={isClient ? ROUTE_PATH.account : ROUTE_PATH.login} className="w-fit">
+                  {isClient
+                    ? (
+                        <>
+                          <span className="t:hidden">{t('accountShort')}</span>
+                          <span className="hidden t:inline">{t('account')}</span>
+                        </>
+                      )
+                    : t('login')}
+                </ULink>
+              )}
         </nav>
 
         <div className="flex items-center justify-end gap-12 t:gap-36">
@@ -83,7 +88,7 @@ export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }
                 </form>
               )
             : (
-                <ULink href={bookingHref} className="t8 gap-12">
+                <ULink href={ROUTE_PATH.booking} className="t8 gap-12">
                   <span className="t:hidden">{t('booking')}</span>
                   <span className="hidden t:contents">
                     {common('book')}

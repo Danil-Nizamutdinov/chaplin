@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
-import { ROUTE_PATH } from '@/app-layer/config/routes';
-import { Role } from '@/generated/prisma/enums';
+import { ROLE_HOME, ROUTE_PATH } from '@/app-layer/config/routes';
+import { Role } from '@/entities/user';
 import { IconsArray } from '@/shared/enums/icons';
 import { Icon } from '@/shared/ui/icon';
 import { LINK_SIZE, ULink } from '@/shared/ui/link';
@@ -32,6 +32,9 @@ export const HeaderMenu: FCClass<THeaderMenuProps> = ({ className, id, ref, acco
       { title: t('booking'), href: ROUTE_PATH.booking },
       { title: t('account'), href: ROUTE_PATH.account },
     );
+  }
+  else {
+    links.push({ title: t(account.role), href: ROLE_HOME[account.role] });
   }
 
   return (
@@ -95,9 +98,11 @@ export const HeaderMenu: FCClass<THeaderMenuProps> = ({ className, id, ref, acco
                   {t('register')}
                 </ULink>
               )}
-          <ULink href={ROUTE_PATH.teamLogin} onClick={closeMenu}>
-            {t('team')}
-          </ULink>
+          {(!account || account.role === Role.client) && (
+            <ULink href={ROUTE_PATH.teamLogin} onClick={closeMenu}>
+              {t('team')}
+            </ULink>
+          )}
         </div>
       </nav>
       {children}

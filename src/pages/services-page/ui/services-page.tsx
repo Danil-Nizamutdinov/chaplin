@@ -12,21 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const [services, t, common] = await Promise.all([
-    getServices(),
-    getTranslation('services'),
-    getTranslation('common'),
-  ]);
+  const [services, t] = await Promise.all([getServices(), getTranslation('common')]);
 
   return (
     <main>
-      <Breadcrumbs current={common('services')} />
-      <div className="container pt-34 t:pt-47 d:pt-63">
-        <h1 className="h1">{common('services')}</h1>
-        <p className="t2 mt-12 text-grey-100 d:mt-16">{t('pricing')}</p>
-        <Services services={services} className="mt-44" />
-        <BookingCta className="mt-55 t:mt-91" />
-      </div>
+      <Breadcrumbs current={t('services')} />
+      <Services services={services} />
+      <BookingCta />
     </main>
   );
 }

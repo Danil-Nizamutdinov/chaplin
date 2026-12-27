@@ -13,9 +13,9 @@ export const MasterReviews: FCClass<TMasterReviewsProps> = async ({ className, r
   return (
     <section
       className={cx(
-        'border-t border-grey-400 pt-51 pb-65',
+        'mx-container mt-64 border-t border-grey-400 pt-51 pb-65',
         't:pt-48 t:pb-119',
-        'd:pt-39 d:pb-117',
+        'd:mt-62 d:pt-39 d:pb-117',
         className,
       )}
     >

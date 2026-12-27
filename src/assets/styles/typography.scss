@@ -263,6 +263,15 @@
         font-size: rem(18);
       }
     }
+
+    &20 {
+      @extend %font;
+      font-size: rem(15);
+
+      @include min-media('t') {
+        font-size: rem(17);
+      }
+    }
   }
 
   .cta {
