@@ -18,6 +18,8 @@ export const ROUTE_PATH = {
   booking: '/booking/',
   bookingConfirm: '/booking/confirm/',
   bookingSuccess: '/booking/success/',
+  bookingSlots: '/api/booking/slots/',
+  createBooking: '/api/booking/',
 
   account: '/account/',
   accountHistory: '/account/history/',
@@ -51,5 +53,8 @@ export const getBookingPath = ({ service, master }: { service?: string; master?:
   if (master) query.set('master', master);
   return query.size ? `${ROUTE_PATH.booking}?${query}` : ROUTE_PATH.booking;
 };
+
+export const getBookingSuccessPath = (id: string) =>
+  `${ROUTE_PATH.bookingSuccess}?${new URLSearchParams({ id })}`;
 
 export const getPhoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;

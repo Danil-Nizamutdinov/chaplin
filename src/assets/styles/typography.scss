@@ -114,6 +114,15 @@
         font-size: rem(27);
       }
     }
+
+    &9 {
+      @extend %fontH;
+      font-size: rem(19);
+
+      @include min-media('t') {
+        font-size: rem(24);
+      }
+    }
   }
 
   .t {

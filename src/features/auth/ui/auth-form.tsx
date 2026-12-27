@@ -6,10 +6,9 @@ import cx from 'classix';
 import * as v from 'valibot';
 import { ROLE_HOME, ROUTE_PATH, withRedirect } from '@/app-layer/config/routes';
 import { Role } from '@/entities/user';
-import { IconsArray } from '@/shared/enums/icons';
 import { Button, BUTTON_VARIANT } from '@/shared/ui/button';
+import { Checkbox } from '@/shared/ui/checkbox';
 import { Input } from '@/shared/ui/field';
-import { Icon } from '@/shared/ui/icon';
 import { ULink } from '@/shared/ui/link';
 import { Notification, NOTIFICATION_VARIANT } from '@/shared/ui/notification';
 import { submitAuth } from '../api/api';
@@ -118,23 +117,9 @@ export const AuthForm = ({ mode = AUTH_MODE.login, returnTo, backHref = ROUTE_PA
         />
       </div>
       {registering && (
-        <div className="mt-24">
-          <label className="t3 flex w-fit cursor-pointer items-center gap-11">
-            <span className="relative flex size-22 shrink-0">
-              <input
-                type="checkbox"
-                name="consent"
-                required
-                aria-invalid={Boolean(errors.consent)}
-                aria-describedby={errors.consent ? 'consent-error' : undefined}
-                className="peer size-full cursor-pointer appearance-none border border-grey-300 aria-invalid:border-red-100"
-              />
-              <Icon icon={IconsArray.check} aria-hidden className="pointer-events-none absolute size-22 text-beige-100 opacity-0 peer-checked:opacity-100" />
-            </span>
-            {t('consent')}
-          </label>
-          {errors.consent && <p role="alert" id="consent-error" className="t10 mt-12 text-red-100">{errors.consent}</p>}
-        </div>
+        <Checkbox name="consent" required error={errors.consent} className="mt-24">
+          {t('consent')}
+        </Checkbox>
       )}
       {errors.form && (
         <Notification variant={NOTIFICATION_VARIANT.error} className="mt-20">
