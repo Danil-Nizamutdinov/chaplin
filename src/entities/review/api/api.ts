@@ -1,6 +1,6 @@
 import 'server-only';
-import { formatVisitDate } from '@/entities/booking';
 import { BookingStatus } from '@/generated/prisma/enums';
+import { formatVisitDate } from '@/shared/lib/date';
 import { prisma } from '@/shared/lib/prisma';
 import type { TReview } from '../model/schema';
 

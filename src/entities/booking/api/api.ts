@@ -1,8 +1,8 @@
 import 'server-only';
 import { BookingStatus } from '@/generated/prisma/enums';
 import type { Prisma } from '@/generated/prisma/client';
+import { addDays, dayStart, formatScheduleDate, formatTime, getDay } from '@/shared/lib/date';
 import { prisma } from '@/shared/lib/prisma';
-import { addDays, dayStart, formatScheduleDate, formatTime, getDay } from '../model/date';
 import type { TBookingRequest, TSelection } from '../model/schema';
 import { getFreeSlots } from '../model/slots';
 

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations as getTranslation } from 'next-intl/server';
 import { metaObject } from '@/app-layer/config/meta';
 import { requireRole } from '@/app-layer/lib/access';
-import { getPeriod, getStatisticsPreview } from '@/entities/statistics';
+import { getPeriod } from '@/entities/statistics';
+import { getStatistics } from '@/entities/statistics/server';
 import { Role } from '@/entities/user';
 import { AdminReport } from '@/widgets/admin-report';
 import { Breadcrumbs } from '@/widgets/breadcrumbs';
@@ -18,9 +19,8 @@ type TAdminReportPageProps = {
 
 export default async function AdminReportPage({ searchParams }: TAdminReportPageProps) {
   await requireRole(Role.admin);
-  const t = await getTranslation('admin-report');
   const period = getPeriod((await searchParams).period);
-  const statistics = getStatisticsPreview(period);
+  const [t, statistics] = await Promise.all([getTranslation('admin-report'), getStatistics(period)]);
 
   return (
     <main>

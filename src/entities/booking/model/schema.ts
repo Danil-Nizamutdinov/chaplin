@@ -1,7 +1,7 @@
 import * as v from 'valibot';
 import { catalogIdSchema } from '@/entities/catalog';
+import { dayStart, getDay } from '@/shared/lib/date';
 import { bookingContactsSchema } from './contacts';
-import { dayStart, getDay } from './date';
 
 export const selectionSchema = v.strictObject({
   masterId: catalogIdSchema,

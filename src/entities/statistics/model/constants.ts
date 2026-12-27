@@ -7,6 +7,3 @@ export const PERIOD = {
 } as const;
 
 export type TPeriod = EnumObj<typeof PERIOD>;
-
-export const getPeriod = (value?: string | string[]): TPeriod =>
-  value === PERIOD.month || value === PERIOD.year ? value : PERIOD.week;
