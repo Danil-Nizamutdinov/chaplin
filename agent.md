@@ -32,6 +32,20 @@ export const Section: FCClass = ({ className, children }) => (
 );
 ```
 
+### Component Screenshots
+
+- For every widget and shared UI component, place `readme.md` and `screen.png` in the module root next to `index.ts`, for example in `src/widgets/favorite/` or `src/shared/ui/button/`.
+- Save a screenshot of the rendered component as `screen.png`. Update it when the component's appearance changes.
+- In `readme.md`, use the component name as the H1 heading and embed the screenshot with the relative path `./screen.png`, following the pattern in `D:\code\domenic`.
+
+Example `src/widgets/favorite/readme.md`
+
+```md
+# Favorite
+
+![Favorite](./screen.png)
+```
+
 ## Images
 
 - Store static images chosen in frontend code in `src/assets/img/`. Import them directly, for example `import heroImage from '@/assets/img/hero-haircut.png';`.
