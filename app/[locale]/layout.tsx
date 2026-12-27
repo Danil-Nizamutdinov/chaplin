@@ -1,6 +1,7 @@
 import '@/assets/styles';
 import { interFonts, unboundedFonts } from '@/assets/fonts';
 import { metaObject } from '@/app-layer/config/meta';
+import { AppLayout } from '@/app-layer/layout';
 import { loadMessages } from '@/shared/lib/i18n/loadMessages';
 import { routing } from '@/shared/lib/i18n/routing';
 import type { Metadata, Viewport } from 'next';
@@ -42,10 +43,10 @@ export default async function RootLayout({
   const messages = await loadMessages(locale);
 
   return (
-    <html lang="ru">
+    <html lang="ru" className="has-[dialog:modal]:overflow-hidden">
       <NextIntlClientProvider locale={locale} messages={messages}>
         <body className={cx(interFonts.variable, unboundedFonts.variable)}>
-          {children}
+          <AppLayout>{children}</AppLayout>
         </body>
       </NextIntlClientProvider>
     </html>

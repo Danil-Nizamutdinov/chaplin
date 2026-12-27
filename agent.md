@@ -8,6 +8,7 @@ If you need to run a Git command, show the exact command in chat, explain why yo
 
 ## Module Structure and Public Exports
 
+- Do not add code comments.
 - Give each module under `pages`, `entities`, `features`, `widgets`, and `shared/ui` its own root `index.ts`.
 - Keep request functions in `api/api.ts`, schemas and types in `model/`, and components in `ui/`. Create only the folders the module needs.
 - Reserve `index.ts` for explicit re-exports of symbols used outside the module. Avoid `export *` and keep internal helpers and types private.
@@ -20,6 +21,7 @@ If you need to run a Git command, show the exact command in chat, explain why yo
 
 These rules apply only to components in `src/widgets/` and `src/shared/ui/`. Pages and route files are exempt.
 
+- Reuse `ULink` from `@/shared/ui/link` for text and icon links. Pass content as children and use `className` for spacing.
 - Use arrow functions for every component. Type the component with the global `FCClass` or `FCClass<TProps>` when it has custom props.
 - Always destructure `className` from props. `FCClass` already provides `className` and `children`.
 - Apply `className` to the root element using `cx` from `classix`. Pass `className` last, after all base, responsive, and conditional classes. Use `cx('', className)` when there are no internal classes.
@@ -57,6 +59,7 @@ Example `src/widgets/favorite/readme.md`
 Follow the `FavoritesPage` pattern in `D:\code\domenic` (`app/[locale]/favorites/page.tsx` and `src/pages/favorites/`). Adapt it to Chaplin as follows.
 
 - Place site routes directly under `app/[locale]/` without a separate route group. Use `app/[locale]/page.tsx` for the home page and `app/[locale]/<route>/page.tsx` for other pages. Keep the shared `AppLayout` in `app/[locale]/layout.tsx`. Do not use `BuilderPage` or a block registry.
+- Define site paths once in `ROUTE_PATH` in `src/app-layer/config/routes.ts`. Keep helpers for dynamic links in the same file. Use these exports for links, redirects, and pathname checks throughout the site.
 - Keep each route's `page.tsx` focused on routing and metadata. Import the page through `@/pages/<name>-page` and export it as the default.
 - Match the page module name and the component filename. For example, implement `FavoritePage` in `src/pages/favorite-page/ui/favorite-page.tsx`. Compose the page inside `<main>` using the relevant widgets.
 - In `src/pages/<name>-page/index.ts`, re-export the page as the default and explicitly re-export only the metadata, helpers, or types used outside the module.
@@ -167,7 +170,7 @@ export const Name: FCClass<TNameProps> = ({
 
 Follow the designs for viewport widths of 360, 768, and 1440 px. Use the viewport height specified in the task or shown in the corresponding design.
 
-1. Preserve the font family, size, weight, line height, and all other typography settings unless the user explicitly requests a change. Do not change global typography to adjust a single section.
+1. Use only the typography classes defined in `src/assets/styles/typography.scss` (such as `h1`, `t1`, or `cta`). If no class matches the design across all breakpoints, add a new numbered `h` or `t` style there with its responsive sizes. Do not set or override font size, family, weight, line height, or letter spacing in components with Tailwind utilities, inline styles, or local CSS. Keep existing typography styles unchanged unless the user explicitly requests a change.
 
 2. Adjust the dimensions of sections, cards, and images, along with spacing, positioning, and wrapping. Do not rewrite text or change data to fit the layout. Do not insert `<br>` tags to force line breaks.
 

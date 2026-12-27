@@ -1,11 +1,11 @@
-import type * as v from 'valibot';
 import cx from 'classix';
 import { getTranslations as getTranslation } from 'next-intl/server';
-import { Link } from '@/shared/lib/i18n/navigation';
-import type { breadcrumbsItem } from '@/shared/model/schemas';
+import { ROUTE_PATH } from '@/app-layer/config/routes';
+import { LINK_SIZE, ULink } from '@/shared/ui/link';
+import type { TBreadcrumbsItem } from '../model/schema';
 
 type TBreadcrumbsProps = {
-  items?: readonly v.InferOutput<typeof breadcrumbsItem>[];
+  items?: readonly TBreadcrumbsItem[];
   current: string;
 };
 
@@ -17,7 +17,7 @@ const listItemProps = {
 
 export const Breadcrumbs: FCClass<TBreadcrumbsProps> = async ({ className, items = [], current }) => {
   const t = await getTranslation('common');
-  const links = [{ title: t('home'), url: '/' }, ...items];
+  const links = [{ title: t('home'), url: ROUTE_PATH.home }, ...items];
   let position = 0;
 
   return (
@@ -34,9 +34,9 @@ export const Breadcrumbs: FCClass<TBreadcrumbsProps> = async ({ className, items
             <li key={url ?? title} {...(url && listItemProps)} className="flex min-w-0 items-center gap-8">
               {url
                 ? (
-                    <Link href={url} itemProp="item" className="wrap-anywhere hover:text-beige-100 focus-visible:text-beige-100">
+                    <ULink href={url} size={LINK_SIZE.auto} itemProp="item" className="wrap-anywhere">
                       <span itemProp="name">{title}</span>
-                    </Link>
+                    </ULink>
                   )
                 : <span className="wrap-anywhere">{title}</span>}
               <span aria-hidden>/</span>
