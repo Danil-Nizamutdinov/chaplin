@@ -1,0 +1,3 @@
+# AdminStatistics
+
+![AdminStatistics](./screen.png)

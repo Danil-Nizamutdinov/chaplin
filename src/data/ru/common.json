@@ -13,5 +13,12 @@
   "duration": "{minutes} мин",
   "priceFrom": "от {price, number} ₽",
   "reviews": "Отзывы",
+  "metrics": {
+    "visits": "Визиты",
+    "revenue": "Выручка",
+    "averageCheck": "Средний чек",
+    "weekendShare": "Визиты в выходные"
+  },
+  "noPeriodData": "Нет данных за выбранный период",
   "quote": "«{text}»"
 }

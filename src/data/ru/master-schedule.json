@@ -1,3 +1,15 @@
 {
-  "profile": "Моя карточка мастера"
+  "profile": "Моя карточка мастера",
+  "confirmed": "Подтверждена",
+  "completed": "Завершена",
+  "preview": {
+    "master": "Антон Миронов",
+    "date": "Пятница, 12 июня",
+    "visits": [
+      { "time": "10:00", "client": "Олег Юдин", "service": "Стрижка машинкой", "status": "completed" },
+      { "time": "11:30", "client": "Виктор Носов", "service": "Мужская стрижка", "status": "completed" },
+      { "time": "14:00", "client": "Илья Соколов", "service": "Стрижка и борода", "status": "confirmed" },
+      { "time": "17:00", "client": "Андрей Ветров", "service": "Оформление бороды", "status": "confirmed" }
+    ]
+  }
 }

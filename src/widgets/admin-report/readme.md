@@ -1,0 +1,3 @@
+# AdminReport
+
+![AdminReport](./screen.png)
