@@ -29,5 +29,9 @@ export const bookingSchema = v.strictObject({
   durationMinutes: v.pipe(v.number(), v.integer(), v.minValue(1)),
 });
 
+export const completeVisitSchema = v.strictObject({
+  bookingId: v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(80)),
+});
+
 export type TSelection = v.InferOutput<typeof selectionSchema>;
 export type TBookingRequest = v.InferOutput<typeof bookingSchema>;

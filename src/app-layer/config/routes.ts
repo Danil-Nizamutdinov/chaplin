@@ -27,6 +27,7 @@ export const ROUTE_PATH = {
   reviewSuccess: '/account/review/success/',
 
   masterSchedule: '/master/schedule/',
+  completeVisit: '/api/booking/complete/',
   adminStatistics: '/admin/statistics/',
   adminReport: '/admin/report/',
 } as const;
