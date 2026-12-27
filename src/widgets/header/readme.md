@@ -2,7 +2,7 @@
 
 ![Header](./screen.png)
 
-![Header — сотрудник](./staff.png)
+![Header — администратор](./staff.png)
 
 ## HeaderMenu
 

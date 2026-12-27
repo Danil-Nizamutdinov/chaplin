@@ -1,3 +1,4 @@
+import { PERIOD, type TPeriod } from '@/entities/statistics';
 import { Role } from '@/entities/user';
 
 export const ROUTE_PATH = {
@@ -24,8 +25,6 @@ export const ROUTE_PATH = {
   reviewSuccess: '/account/review/success/',
 
   masterSchedule: '/master/schedule/',
-  adminMasters: '/admin/masters/',
-  adminServices: '/admin/services/',
   adminStatistics: '/admin/statistics/',
   adminReport: '/admin/report/',
 } as const;
@@ -35,8 +34,13 @@ export const getMasterPath = (id: string) => `${ROUTE_PATH.masters}${encodeURICo
 export const ROLE_HOME = {
   [Role.client]: ROUTE_PATH.account,
   [Role.master]: ROUTE_PATH.masterSchedule,
-  [Role.admin]: ROUTE_PATH.adminMasters,
+  [Role.admin]: ROUTE_PATH.adminStatistics,
 } as const satisfies Record<Role, string>;
+
+export const getAdminPath = (
+  path: typeof ROUTE_PATH.adminStatistics | typeof ROUTE_PATH.adminReport,
+  period: TPeriod,
+) => period === PERIOD.week ? path : `${path}?${new URLSearchParams({ period })}`;
 
 export const withRedirect = (path: string, redirect?: string) =>
   redirect ? `${path}?${new URLSearchParams({ redirect })}` : path;

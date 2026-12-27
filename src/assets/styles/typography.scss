@@ -88,6 +88,32 @@
         font-size: rem(44);
       }
     }
+
+    &7 {
+      @extend %fontH;
+      font-size: rem(18);
+
+      @include min-media('t') {
+        font-size: rem(19);
+      }
+
+      @include min-media('d') {
+        font-size: rem(38);
+      }
+    }
+
+    &8 {
+      @extend %fontH;
+      font-size: rem(15);
+
+      @include min-media('t') {
+        font-size: rem(18);
+      }
+
+      @include min-media('d') {
+        font-size: rem(27);
+      }
+    }
   }
 
   .t {

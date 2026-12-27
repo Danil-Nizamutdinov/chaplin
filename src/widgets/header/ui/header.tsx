@@ -58,24 +58,23 @@ export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }
               {common(title)}
             </ULink>
           ))}
-          {isStaff
-            ? (
-                <ULink href={ROLE_HOME[account.role]} className="w-fit">
-                  {t(account.role)}
-                </ULink>
-              )
-            : (
-                <ULink href={isClient ? ROUTE_PATH.account : ROUTE_PATH.login} className="w-fit">
-                  {isClient
-                    ? (
-                        <>
-                          <span className="t:hidden">{t('accountShort')}</span>
-                          <span className="hidden t:inline">{t('account')}</span>
-                        </>
-                      )
-                    : t('login')}
-                </ULink>
-              )}
+          {account?.role === Role.master && (
+            <ULink href={ROLE_HOME[account.role]} className="w-fit">
+              {t(account.role)}
+            </ULink>
+          )}
+          {!isStaff && (
+            <ULink href={isClient ? ROUTE_PATH.account : ROUTE_PATH.login} className="w-fit">
+              {isClient
+                ? (
+                    <>
+                      <span className="t:hidden">{t('accountShort')}</span>
+                      <span className="hidden t:inline">{t('account')}</span>
+                    </>
+                  )
+                : t('login')}
+            </ULink>
+          )}
         </nav>
 
         <div className="flex items-center justify-end gap-12 t:gap-36">
