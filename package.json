@@ -8,6 +8,8 @@
     "build": "next build",
     "postinstall": "prisma generate",
     "db:check": "node --conditions=react-server --import tsx cli/check-db.ts",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
     "generate-openapi": "cross-env NODE_OPTIONS=\"--import tsx --no-experimental-fetch\" node --no-warnings=ExperimentalWarning ./generate-openapi.mjs",
     "start": "next start",
     "lint": "eslint \"**/*.{ts,tsx}\"",
