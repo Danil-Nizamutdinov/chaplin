@@ -1,8 +1,9 @@
 import * as v from 'valibot';
 import { roleSchema } from '@/entities/user';
+import { contactSchema } from '@/shared/model/schemas/contact';
 
 const credentials = {
-  email: v.pipe(v.string(), v.trim(), v.toLowerCase(), v.maxLength(254, 'email'), v.email('email')),
+  email: contactSchema.entries.email,
   password: v.pipe(v.string(), v.minLength(8, 'password'), v.maxLength(128, 'password')),
 };
 
@@ -12,17 +13,8 @@ export const loginSchema = v.strictObject({
 });
 
 export const registrationSchema = v.strictObject({
-  name: v.pipe(v.string(), v.trim(), v.minLength(1, 'name'), v.maxLength(100, 'name')),
-  phone: v.pipe(
-    v.string(),
-    v.trim(),
-    v.maxLength(32, 'phone'),
-    v.transform(value => value.replace(/[\s()-]/g, '')),
-    v.regex(/^(?:\+7|8)\d{10}$/, 'phone'),
-    v.transform(value => `+7${value.slice(-10)}`),
-  ),
-  ...credentials,
-  consent: v.literal(true, 'consent'),
+  ...contactSchema.entries,
+  password: credentials.password,
 });
 
 export type TLogin = v.InferOutput<typeof loginSchema>;

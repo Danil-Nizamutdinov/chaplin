@@ -183,6 +183,10 @@ model Booking {
   status      BookingStatus @default(confirmed)
   totalPrice  Int
   bonusPoints Int?
+  contactName String?
+  phone       String?
+  email       String?
+  comment     String?
   createdAt   DateTime      @default(now())
   client      User          @relation(fields: [clientId], references: [id])
   master      Master        @relation(fields: [masterId], references: [id])
