@@ -2,6 +2,6 @@
 
 ![MasterSchedule](./screen.png)
 
-## SchedulePreview
+## Просмотр администратором
 
-![SchedulePreview](./preview.png)
+![Расписание без кнопок завершения](./preview.png)

@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import { hashPassword } from 'better-auth/crypto';
+import type { Prisma } from '@/generated/prisma/client';
+import { Role } from '@/generated/prisma/enums';
 import { prisma } from '@/shared/lib/prisma';
 
 const masters = [
@@ -90,6 +93,40 @@ function getShifts() {
   ]));
 }
 
+async function seedStaff(db: Prisma.TransactionClient) {
+  const availableMasters = await db.master.findMany({
+    where: { id: { in: masters.map(master => master.id) }, userId: null },
+    select: { id: true, name: true },
+  });
+  const staff = [
+    { id: 'admin', name: 'Администратор', role: Role.admin, password: 'root1234' },
+    ...availableMasters.map(master => ({ ...master, role: Role.master, password: 'master123' })),
+  ];
+
+  for (const { id, name, role, password } of staff) {
+    const userId = `demo-${id}`;
+    await db.user.upsert({
+      where: { id: userId },
+      update: {},
+      create: {
+        id: userId,
+        name,
+        email: `${id}@chaplin.test`,
+        role,
+        master: role === Role.master ? { connect: { id, user: null } } : undefined,
+        accounts: {
+          create: {
+            id: `${userId}-credential`,
+            providerId: 'credential',
+            accountId: userId,
+            password: await hashPassword(password),
+          },
+        },
+      },
+    });
+  }
+}
+
 try {
   await prisma.$transaction(async (db) => {
     await db.masterCategory.createMany({
@@ -105,6 +142,9 @@ try {
       skipDuplicates: true,
       data: masters.map((master, position) => ({ ...master, position })),
     });
+    if (process.env.NODE_ENV !== 'production') {
+      await seedStaff(db);
+    }
     await db.serviceCategory.createMany({
       skipDuplicates: true,
       data: [

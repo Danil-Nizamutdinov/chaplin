@@ -3,6 +3,7 @@ const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone });
 const clock = new Intl.DateTimeFormat('ru-RU', { timeZone, hour: '2-digit', minute: '2-digit' });
 const day = new Intl.DateTimeFormat('ru-RU', { timeZone, day: 'numeric', month: 'long' });
 const month = new Intl.DateTimeFormat('ru-RU', { timeZone, month: 'long' });
+const fullDate = new Intl.DateTimeFormat('ru-RU', { timeZone, weekday: 'long', day: 'numeric', month: 'long' });
 const weekday = new Intl.DateTimeFormat('ru-RU', { timeZone, weekday: 'short' });
 
 export const getDay = (date = new Date()) => calendar.format(date);
@@ -19,4 +20,9 @@ export const formatVisit = (iso: string, minutes: number) => {
   const start = new Date(iso);
   const end = new Date(start.getTime() + minutes * 60_000);
   return `${day.format(start)}, ${clock.format(start)} – ${clock.format(end)}`;
+};
+
+export const formatScheduleDate = (date: string) => {
+  const label = fullDate.format(dayStart(date));
+  return label[0].toUpperCase() + label.slice(1);
 };

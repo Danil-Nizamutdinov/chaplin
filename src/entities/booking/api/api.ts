@@ -1,9 +1,12 @@
 import 'server-only';
+import { BookingStatus } from '@/generated/prisma/enums';
 import type { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/shared/lib/prisma';
-import { addDays, dayStart } from '../model/date';
+import { addDays, dayStart, formatScheduleDate, formatTime, getDay } from '../model/date';
 import type { TBookingRequest, TSelection } from '../model/schema';
 import { getFreeSlots } from '../model/slots';
+
+const getBonusPoints = (totalPrice: number) => Math.floor(totalPrice * 0.05);
 
 export async function getBookingCatalog(masterId?: string, db: Prisma.TransactionClient = prisma) {
   const masters = await db.master.findMany({
@@ -82,7 +85,7 @@ export async function getAvailability(
       durationMinutes,
       totalPrice,
     },
-    bonusPoints: Math.floor(totalPrice * 0.05),
+    bonusPoints: getBonusPoints(totalPrice),
     slots: getFreeSlots(shifts, busy, from, until, durationMinutes),
   };
 }
@@ -146,4 +149,67 @@ export async function getClientBooking(id: string, clientId: string) {
       durationMinutes: (visit.endsAt.getTime() - visit.startsAt.getTime()) / 60_000,
     },
   };
+}
+
+const getScheduleRange = (date: string) => ({
+  gte: dayStart(date),
+  lt: dayStart(addDays(date, 1)),
+});
+
+export async function getMasterSchedule(masterId: string) {
+  const date = getDay();
+  const master = await prisma.master.findUniqueOrThrow({
+    where: { id: masterId, isActive: true },
+    select: {
+      name: true,
+      bookings: {
+        where: { startsAt: getScheduleRange(date) },
+        orderBy: { startsAt: 'asc' },
+        select: {
+          id: true,
+          startsAt: true,
+          status: true,
+          contactName: true,
+          client: { select: { name: true } },
+          items: { orderBy: { position: 'asc' }, select: { name: true } },
+        },
+      },
+    },
+  });
+
+  return {
+    master: master.name,
+    date: formatScheduleDate(date),
+    visits: master.bookings.map(booking => ({
+      id: booking.id,
+      time: formatTime(booking.startsAt.toISOString()),
+      client: booking.contactName ?? booking.client.name,
+      service: booking.items.map(item => item.name).join(', '),
+      status: booking.status,
+    })),
+  };
+}
+
+export async function completeVisit(masterId: string, bookingId: string) {
+  return prisma.$transaction(async (db) => {
+    const visit = await db.booking.findFirst({
+      where: { id: bookingId, masterId, startsAt: getScheduleRange(getDay()) },
+      select: { clientId: true, totalPrice: true },
+    });
+    if (!visit) return false;
+
+    const bonusPoints = getBonusPoints(visit.totalPrice);
+    const { count } = await db.booking.updateMany({
+      where: { id: bookingId, masterId, status: BookingStatus.confirmed, bonusPoints: null },
+      data: { status: BookingStatus.completed, bonusPoints },
+    });
+    if (!count) return false;
+
+    await db.bonusAccount.upsert({
+      where: { userId: visit.clientId },
+      create: { userId: visit.clientId, balance: bonusPoints },
+      update: { balance: { increment: bonusPoints } },
+    });
+    return true;
+  });
 }
