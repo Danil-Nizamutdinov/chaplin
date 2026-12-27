@@ -35,7 +35,7 @@ export const ServiceRow: FCClass<TServiceRowProps> = ({ className, title, durati
         <span className="t1 block">{title}</span>
         <span className="t4 mt-4 block text-grey-100">{duration}</span>
       </span>
-      <span className="t2 whitespace-nowrap">{price}</span>
+      <span className="t19 whitespace-nowrap">{price}</span>
       <Icon icon={IconsArray.arrow} width={20} height={20} aria-hidden className="-rotate-135" />
     </ULink>
   );

@@ -1,4 +1,15 @@
 {
   "home": "Главная",
-  "breadcrumbs": "Хлебные крошки"
+  "breadcrumbs": "Хлебные крошки",
+  "services": "Услуги",
+  "masters": "Мастера",
+  "about": "О студии",
+  "book": "Записаться",
+  "phone": "+7 495 120-18-20",
+  "hours": "Часы работы",
+  "all": "Все",
+  "duration": "{minutes} мин",
+  "priceFrom": "от {price, number} ₽",
+  "reviews": "Отзывы",
+  "quote": "«{text}»"
 }
