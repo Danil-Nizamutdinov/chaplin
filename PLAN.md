@@ -15,7 +15,7 @@
 | Вход | Better Auth | Регистрация по почте и паролю, отдельная сессия для каждого браузера и устройства |
 | Письма | Nodemailer, SMTP | Отправка подтверждения записи |
 
-PostgreSQL, Prisma, Better Auth и Nodemailer подключим по ходу разработки. Остальная основа уже есть в шаблоне.
+PostgreSQL и Prisma подключены. Better Auth и Nodemailer добавим на следующих этапах.
 
 ## Этапы
 
@@ -28,7 +28,7 @@ PostgreSQL, Prisma, Better Auth и Nodemailer подключим по ходу �
   git commit -m 'настроить проект на Next.js и TypeScript'
   ```
 
-- [ ] **02. Подготовить окружение и подключить PostgreSQL**
+- [x] **02. Подготовить окружение и подключить PostgreSQL**
 
   Настроить проверку перед коммитом через `npm run lint` и `npm run build`. Создать пустую базу `chaplin`, подключить Prisma через `DATABASE_URL` и проверить соединение.
 
