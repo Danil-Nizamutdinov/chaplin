@@ -12,21 +12,15 @@
     flex-direction: column;
     width: 100%;
     min-height: 100vh;
-    line-height: 130%;
-    font-family: var(--montserrat-fonts), serif;
+    font-family: var(--inter-fonts), Arial, sans-serif;
     font-weight: 400;
-    background-color: var(--color-white-100);
+    line-height: 1.36;
+    letter-spacing: -0.01em;
+    color: var(--color-white-200);
+    background-color: var(--color-black-300);
   }
 
   main {
     flex-grow: 1;
-  }
-
-  button,
-  form,
-  input,
-  textarea {
-    font-family: var(--montserrat-fonts), serif;
-    font-weight: 400;
   }
 }

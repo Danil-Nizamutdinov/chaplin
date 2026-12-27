@@ -8,12 +8,95 @@ If you need to run a Git command, show the exact command in chat, explain why yo
 
 ## Module Structure and Public Exports
 
-- Give each module under `entities`, `features`, `widgets`, and `shared/ui` its own root `index.ts`.
+- Give each module under `pages`, `entities`, `features`, `widgets`, and `shared/ui` its own root `index.ts`.
 - Keep request functions in `api/api.ts`, schemas and types in `model/`, and components in `ui/`. Create only the folders the module needs.
-- Use explicit named re-exports in `index.ts` for symbols used outside the module. Avoid `export *` and keep internal helpers and types private.
+- Reserve `index.ts` for explicit re-exports of symbols used outside the module. Avoid `export *` and keep internal helpers and types private.
+- Name component files after the component in kebab-case. Do not put implementations in `index.ts` or `index.tsx`.
 - Import through the module root from outside, for example `import { getServices, serviceFiltersSchema } from '@/entities/catalog';`.
 - Inside the module, use relative imports between files. Avoid importing from the module's own `index.ts` to prevent circular dependencies.
 - A module that re-exports server-only code is server-only. If client components need some of its exports, move server-only exports to a separate `server.ts` entry point and keep `index.ts` safe for clients.
+
+## Widgets and Shared UI Components
+
+These rules apply only to components in `src/widgets/` and `src/shared/ui/`. Pages and route files are exempt.
+
+- Use arrow functions for every component. Type the component with the global `FCClass` or `FCClass<TProps>` when it has custom props.
+- Always destructure `className` from props. `FCClass` already provides `className` and `children`.
+- Apply `className` to the root element using `cx` from `classix`. Pass `className` last, after all base, responsive, and conditional classes. Use `cx('', className)` when there are no internal classes.
+
+```tsx
+import cx from 'classix';
+
+export const Section: FCClass = ({ className, children }) => (
+  <section className={cx('', className)}>{children}</section>
+);
+```
+
+## Images
+
+- Store static images chosen in frontend code in `src/assets/img/`. Import them directly, for example `import heroImage from '@/assets/img/hero-haircut.png';`.
+- For images supplied by the API or database, use the returned URL or path. Keep files referenced by paths such as `/images/master-anton.png` in `public/images/`. Do not duplicate them in `src/assets/img/`.
+- Keep SVG icons and logos in `src/assets/svg/` and use the existing sprite and `IconsArray`.
+
+## Frontend Pages Without Builder
+
+Follow the `FavoritesPage` pattern in `D:\code\domenic` (`app/[locale]/favorites/page.tsx` and `src/pages/favorites/`). Adapt it to Chaplin as follows.
+
+- Place site routes directly under `app/[locale]/` without a separate route group. Use `app/[locale]/page.tsx` for the home page and `app/[locale]/<route>/page.tsx` for other pages. Keep the shared `AppLayout` in `app/[locale]/layout.tsx`. Do not use `BuilderPage` or a block registry.
+- Keep each route's `page.tsx` focused on routing and metadata. Import the page through `@/pages/<name>-page` and export it as the default.
+- Match the page module name and the component filename. For example, implement `FavoritePage` in `src/pages/favorite-page/ui/favorite-page.tsx`. Compose the page inside `<main>` using the relevant widgets.
+- In `src/pages/<name>-page/index.ts`, re-export the page as the default and explicitly re-export only the metadata, helpers, or types used outside the module.
+- Use existing entity APIs such as `@/entities/catalog` for data. Add page-specific `api/` and `model/` folders only when needed. Skip empty schemas and placeholder requests.
+- Keep static SEO titles and descriptions in the frontend as a typed Next.js `metadata` object. Reuse the site defaults from `src/app-layer/config/meta.ts`. For dynamic pages, delegate `generateMetadata` to the page module's `createMetadata` helper and reuse the page's data source. Avoid a separate SEO endpoint.
+
+Example public exports for `src/pages/services-page/index.ts`
+
+```ts
+export { default, metadata } from './ui/services-page';
+```
+
+Example route for `app/[locale]/services/page.tsx`
+
+```tsx
+import ServicesPage, { metadata } from '@/pages/services-page';
+
+export { metadata };
+export default ServicesPage;
+```
+
+## Translations
+
+- Store translations in `src/data/<locale>/`. Name each JSON file after the page or feature that uses it. For example, put Russian translations for the favorites page in `src/data/ru/favorites.json`.
+- Put translations shared across pages in `src/data/<locale>/common.json`. Reuse shared keys instead of duplicating them in page files.
+- The loader uses the filename without `.json` as the namespace. Use `favorites` for `favorites.json` and `common` for `common.json`.
+- Use the singular aliases below for the `next-intl` imports.
+
+In async Server Components, call `await getTranslation` inside the component.
+
+```tsx
+import { getTranslations as getTranslation } from 'next-intl/server';
+
+export default async function FavoritesPage() {
+  const t = await getTranslation('favorites');
+
+  return <h1 className="h1">{t('title')}</h1>;
+}
+```
+
+In Client Components, call `useTranslation` at the top level of the component.
+
+```tsx
+'use client';
+
+import cx from 'classix';
+import { useTranslations as useTranslation } from 'next-intl';
+
+export const CloseButton: FCClass = ({ className }) => {
+  const t = useTranslation('common');
+
+  return <button type="button" className={cx('', className)}>{t('close')}</button>;
+};
+```
 
 ## Schemas and Types
 
@@ -36,6 +119,7 @@ export type TName = v.InferOutput<typeof nameSchema>;
 - Set default values when destructuring props. Refer to each variant by its constant.
 
 ```tsx
+import cx from 'classix';
 import type { EnumObj } from '@/shared/types';
 
 export const NAME_SPACE = {
@@ -58,9 +142,10 @@ type TNameProps = {
 
 export const Name: FCClass<TNameProps> = ({
   name = NAME_SPACE.variant,
+  className,
   children,
 }) => (
-  <div className={NAME_MAP[name]}>{children}</div>
+  <div className={cx(NAME_MAP[name], className)}>{children}</div>
 );
 ```
 
@@ -74,7 +159,7 @@ Follow the designs for viewport widths of 360, 768, and 1440 px. Use the viewpor
 
 3. Use a mobile-first approach. Apply unprefixed classes on mobile, `t:` from 768 px, and `d:` on desktop. Override mobile styles with `t:` or `d:` when needed. Do not use `max-t:`.
 
-4. For short class lists, use a plain string in `className`. For longer lists, use `cx()` from `classix` and group classes by breakpoint.
+4. Always use `cx()` on the root element of widgets and shared UI components. Elsewhere, use a plain string for short static class lists. For longer lists, use `cx()` from `classix` and group classes by breakpoint.
 
    ```tsx
    <div
@@ -82,6 +167,7 @@ Follow the designs for viewport widths of 360, 768, and 1440 px. Use the viewpor
        'px-16',
        't:px-40',
        'd:px-64',
+       className,
      )}
    />
    ```
