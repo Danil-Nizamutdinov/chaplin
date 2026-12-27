@@ -21,7 +21,7 @@ export const HeaderMenu: FCClass<THeaderMenuProps> = ({ className, id, ref, acco
   const closeMenu = () => ref.current?.close();
   const links: { title: string; href: string }[] = [
     { title: common('home'), href: ROUTE_PATH.home },
-    ...NAVIGATION.map(({ title, href }) => ({ title: t(title), href })),
+    ...NAVIGATION.map(({ title, href }) => ({ title: common(title), href })),
   ];
 
   if (!account) {

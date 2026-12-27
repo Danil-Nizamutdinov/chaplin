@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
-import { getLoginPath, ROUTE_PATH } from '@/app-layer/config/routes';
+import { getBookingLoginPath, ROUTE_PATH } from '@/app-layer/config/routes';
 import { Role } from '@/generated/prisma/enums';
 import { IconsArray } from '@/shared/enums/icons';
 import { usePathname } from '@/shared/lib/i18n/navigation';
@@ -20,12 +20,13 @@ type THeaderProps = {
 
 export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }) => {
   const t = useTranslation('header');
+  const common = useTranslation('common');
   const pathname = usePathname();
   const menuRef = useRef<HTMLDialogElement>(null);
   const menuId = useId();
   const isClient = account?.role === Role.client;
   const isStaff = account && !isClient;
-  const bookingHref = isClient ? ROUTE_PATH.booking : getLoginPath(ROUTE_PATH.booking);
+  const bookingHref = isClient ? ROUTE_PATH.booking : getBookingLoginPath();
 
   useEffect(() => {
     menuRef.current?.close();
@@ -55,7 +56,7 @@ export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }
         >
           {NAVIGATION.map(({ title, href }) => (
             <ULink key={href} href={href} className="hidden w-fit d:flex">
-              {t(title)}
+              {common(title)}
             </ULink>
           ))}
           {!isStaff && (
@@ -85,7 +86,7 @@ export const Header: FCClass<THeaderProps> = ({ className, account, menuFooter }
                 <ULink href={bookingHref} className="t8 gap-12">
                   <span className="t:hidden">{t('booking')}</span>
                   <span className="hidden t:contents">
-                    {t('book')}
+                    {common('book')}
                     <Icon icon={IconsArray.arrow} width={22} height={22} aria-hidden className="-rotate-135" />
                   </span>
                 </ULink>

@@ -3,15 +3,11 @@
   "menu": "Меню",
   "openMenu": "Открыть меню",
   "closeMenu": "Закрыть меню",
-  "services": "Услуги",
-  "masters": "Мастера",
-  "about": "О студии",
   "login": "Войти",
   "register": "Создать аккаунт",
   "team": "Для команды",
   "logout": "Выйти",
   "account": "Личный кабинет",
   "accountShort": "Кабинет",
-  "booking": "Запись",
-  "book": "Записаться"
+  "booking": "Запись"
 }

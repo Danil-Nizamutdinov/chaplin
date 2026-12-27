@@ -21,6 +21,6 @@ export const BUTTON_VARIANT_MAP: Record<TButtonVariant, string> = {
 };
 
 export const BUTTON_SIZE_MAP: Record<TButtonSize, string> = {
-  [BUTTON_SIZE.regular]: 'min-h-54 px-24 py-10',
-  [BUTTON_SIZE.compact]: 'min-h-44 px-16 py-8',
+  [BUTTON_SIZE.regular]: 't9 min-h-54 px-24 py-10',
+  [BUTTON_SIZE.compact]: 't18 min-h-44 px-9 py-8 t:px-16',
 };

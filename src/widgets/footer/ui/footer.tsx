@@ -5,7 +5,8 @@ import { ULink } from '@/shared/ui/link';
 
 export const Footer: FCClass = async ({ className }) => {
   const t = await getTranslation('footer');
-  const phone = t('phone');
+  const common = await getTranslation('common');
+  const phone = common('phone');
 
   return (
     <footer className={cx('container t4 shrink-0 pt-2', className)}>

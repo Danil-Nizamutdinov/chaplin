@@ -26,7 +26,7 @@ export const Button: FCClass<TButtonProps> = ({
   ...props
 }) => {
   const classes = cx(
-    't9 inline-flex max-w-full cursor-pointer items-center justify-center gap-8 border text-center wrap-anywhere',
+    'inline-flex max-w-full cursor-pointer items-center justify-center gap-8 border text-center wrap-anywhere',
     'transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-beige-100',
     'disabled:cursor-not-allowed disabled:border-grey-400 disabled:bg-black-500 disabled:text-grey-100',
     'not-disabled:hover:border-transparent not-disabled:hover:bg-beige-100 not-disabled:hover:text-black-300',
