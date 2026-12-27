@@ -6,6 +6,15 @@ Do not run any Git command without the user's explicit permission in chat. This 
 
 If you need to run a Git command, show the exact command in chat, explain why you need it, and wait for approval. Run only the commands the user has approved.
 
+## Module Structure and Public Exports
+
+- Give each module under `entities`, `features`, `widgets`, and `shared/ui` its own root `index.ts`.
+- Keep request functions in `api/api.ts`, schemas and types in `model/`, and components in `ui/`. Create only the folders the module needs.
+- Use explicit named re-exports in `index.ts` for symbols used outside the module. Avoid `export *` and keep internal helpers and types private.
+- Import through the module root from outside, for example `import { getServices, serviceFiltersSchema } from '@/entities/catalog';`.
+- Inside the module, use relative imports between files. Avoid importing from the module's own `index.ts` to prevent circular dependencies.
+- A module that re-exports server-only code is server-only. If client components need some of its exports, move server-only exports to a separate `server.ts` entry point and keep `index.ts` safe for clients.
+
 ## Schemas and Types
 
 Define data schemas with Valibot. Follow the `nameSchema` naming pattern and use `v.InferOutput` to infer the output type `TName`.

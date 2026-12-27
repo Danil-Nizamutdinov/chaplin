@@ -6,3 +6,218 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  client
+  master
+  admin
+}
+
+enum Specialty {
+  barber
+  stylist
+}
+
+enum BookingStatus {
+  confirmed
+  completed
+}
+
+model User {
+  id            String        @id
+  name          String
+  email         String        @unique
+  emailVerified Boolean       @default(false)
+  image         String?
+  phone         String?
+  role          Role          @default(client)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  master        Master?
+  bookings      Booking[]
+  bonusAccount  BonusAccount?
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  userId                String
+  providerId            String
+  accountId             String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model MasterCategory {
+  id        String         @id @default(cuid())
+  name      String         @unique
+  specialty Specialty
+  masters   Master[]
+  prices    ServicePrice[]
+}
+
+model Master {
+  id              String         @id @default(cuid())
+  userId          String?        @unique
+  categoryId      String
+  name            String
+  bio             String
+  photo           String
+  experienceYears Int
+  position        Int            @default(0)
+  isActive        Boolean        @default(true)
+  user            User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  category        MasterCategory @relation(fields: [categoryId], references: [id])
+  shifts          WorkShift[]
+  bookings        Booking[]
+
+  @@index([categoryId])
+}
+
+model ServiceCategory {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  position Int       @default(0)
+  services Service[]
+}
+
+model Service {
+  id              String          @id @default(cuid())
+  categoryId      String
+  name            String          @unique
+  durationMinutes Int
+  position        Int             @default(0)
+  isActive        Boolean         @default(true)
+  category        ServiceCategory @relation(fields: [categoryId], references: [id])
+  prices          ServicePrice[]
+  components      PackageItem[]   @relation("Package")
+  packages        PackageItem[]   @relation("Component")
+  bookingItems    BookingItem[]
+
+  @@index([categoryId])
+}
+
+/// Наличие цены означает, что мастера этой категории оказывают услугу.
+model ServicePrice {
+  serviceId  String
+  categoryId String
+  price      Int
+  service    Service        @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  category   MasterCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([serviceId, categoryId])
+  @@index([categoryId])
+}
+
+/// Комплекс отображается в каталоге как одна услуга со своим тарифом.
+model PackageItem {
+  packageId String
+  serviceId String
+  position  Int
+  package   Service @relation("Package", fields: [packageId], references: [id], onDelete: Cascade)
+  service   Service @relation("Component", fields: [serviceId], references: [id])
+
+  @@id([packageId, serviceId])
+  @@unique([packageId, position])
+  @@index([serviceId])
+}
+
+/// Перерыв разделяет рабочий день на два интервала.
+model WorkShift {
+  masterId String
+  startsAt DateTime @db.Timestamptz(3)
+  endsAt   DateTime @db.Timestamptz(3)
+  master   Master   @relation(fields: [masterId], references: [id], onDelete: Cascade)
+
+  @@id([masterId, startsAt])
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  clientId    String
+  masterId    String
+  startsAt    DateTime      @db.Timestamptz(3)
+  endsAt      DateTime      @db.Timestamptz(3)
+  status      BookingStatus @default(confirmed)
+  totalPrice  Int
+  bonusPoints Int?
+  createdAt   DateTime      @default(now())
+  client      User          @relation(fields: [clientId], references: [id])
+  master      Master        @relation(fields: [masterId], references: [id])
+  items       BookingItem[]
+  review      Review?
+
+  @@index([masterId, startsAt])
+  @@index([clientId, startsAt])
+}
+
+/// Название, цена в рублях и длительность на момент записи.
+model BookingItem {
+  bookingId       String
+  position        Int
+  serviceId       String
+  name            String
+  price           Int
+  durationMinutes Int
+  booking         Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service         Service @relation(fields: [serviceId], references: [id])
+
+  @@id([bookingId, position])
+  @@index([serviceId])
+}
+
+model BonusAccount {
+  userId  String @id
+  balance Int    @default(0)
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  bookingId String   @id
+  rating    Int
+  text      String
+  createdAt DateTime @default(now())
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
