@@ -81,7 +81,6 @@ npm run dev
 | `VALIDATION_TERMINAL_LOG_ENABLED` | Вывод отчётов в терминал |
 | `API_LOG_MAX_SIZE` | Максимальный размер файла журнала, например `20m` |
 | `API_LOG_MAX_FILES` | Количество сохраняемых журналов |
-| `YANDEX_MAP_KEY` | Ключ Яндекс Карт |
 
 ## Страницы и макеты
 

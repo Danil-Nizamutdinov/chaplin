@@ -1,9 +1,22 @@
 @layer utilities {
+  :root {
+    --containerOffset: 1rem;
+
+    @media (min-width: theme(--breakpoint-t)) {
+      --containerOffset: 1.75rem;
+    }
+
+    @media (min-width: theme(--breakpoint-d)) {
+      --containerOffset: 3rem;
+    }
+  }
+
   .container {
     max-width: 100%;
+    padding-inline: var(--containerOffset);
   }
 
   .userContent {
-    color: black;
+    color: var(--color-white-200);
   }
 }

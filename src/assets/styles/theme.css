@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @import "./base.css";
-@import "./typography.css";
 @import "./components.css";
 
 @theme {
   --spacing: 0.0625rem;
+  --spacing-container: var(--containerOffset);
 
   --breakpoint-m: 375px;
   --breakpoint-t: 768px;
@@ -14,7 +14,26 @@
   --breakpoint-xxl: 1600px;
 
   --zHeader: 20;
+}
 
+@theme static {
   --color-white-100: #FFFFFF;
+  --color-white-200: #F4F1EB;
+
   --color-black-100: #000000;
+  --color-black-200: #080808;
+  --color-black-200-13: #08080821;
+  --color-black-300: #121212;
+  --color-black-400: #191919;
+  --color-black-500: #1D1D1D;
+
+  --color-grey-100: #AEAAA5;
+  --color-grey-200: #918A81;
+  --color-grey-300: #76746F;
+  --color-grey-400: #41403E;
+
+  --color-beige-100: #D6B897;
+  --color-green-100: #A7C6AB;
+  --color-yellow-100: #E6C780;
+  --color-red-100: #E69785;
 }

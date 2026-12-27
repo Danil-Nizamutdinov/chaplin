@@ -1,10 +1,12 @@
 import '@/assets/styles';
+import { interFonts, unboundedFonts } from '@/assets/fonts';
 import { metaObject } from '@/app-layer/config/meta';
 import { loadMessages } from '@/shared/lib/i18n/loadMessages';
 import { routing } from '@/shared/lib/i18n/routing';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
+import cx from 'classix';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -42,7 +44,7 @@ export default async function RootLayout({
   return (
     <html lang="ru">
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <body>
+        <body className={cx(interFonts.variable, unboundedFonts.variable)}>
           {children}
         </body>
       </NextIntlClientProvider>

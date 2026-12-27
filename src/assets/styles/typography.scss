@@ -1,0 +1,155 @@
+@layer components {
+  %fontH {
+    font-family: var(--unbounded-fonts), Arial, sans-serif;
+    font-weight: 400;
+    line-height: 114%;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  %font {
+    font-family: var(--inter-fonts), Arial, sans-serif;
+    font-weight: 400;
+    line-height: 136%;
+    letter-spacing: -0.01em;
+  }
+
+  .h {
+    &1 {
+      @extend %fontH;
+      font-size: rem(25);
+
+      @include min-media('t') {
+        font-size: rem(34);
+      }
+
+      @include min-media('d') {
+        font-size: rem(52);
+      }
+    }
+
+    &2 {
+      @extend %fontH;
+      font-size: rem(20);
+
+      @include min-media('t') {
+        font-size: rem(27);
+      }
+
+      @include min-media('d') {
+        font-size: rem(42);
+      }
+    }
+
+    &3 {
+      @extend %fontH;
+      font-size: rem(23);
+
+      @include min-media('d') {
+        font-size: rem(39);
+      }
+    }
+
+    &4 {
+      @extend %fontH;
+      font-size: rem(16);
+
+      @include min-media('t') {
+        font-size: rem(17);
+      }
+
+      @include min-media('d') {
+        font-size: rem(21);
+      }
+    }
+
+    // Показатели студии
+    &5 {
+      @extend %fontH;
+      font-size: rem(24);
+
+      @include min-media('t') {
+        font-size: rem(26);
+      }
+
+      @include min-media('d') {
+        font-size: rem(48);
+      }
+    }
+  }
+
+  .t {
+    &1 {
+      @extend %font;
+      font-size: rem(15);
+
+      @include min-media('t') {
+        font-size: rem(17);
+      }
+
+      @include min-media('d') {
+        font-size: rem(21);
+      }
+    }
+
+    &2 {
+      @extend %font;
+      font-size: rem(15);
+
+      @include min-media('t') {
+        font-size: rem(16);
+      }
+
+      @include min-media('d') {
+        font-size: rem(18);
+      }
+    }
+
+    &3 {
+      @extend %font;
+      font-size: rem(15);
+    }
+
+    &4 {
+      @extend %font;
+      font-size: rem(12);
+
+      @include min-media('t') {
+        font-size: rem(13);
+      }
+
+      @include min-media('d') {
+        font-size: rem(14);
+      }
+    }
+
+    // Подзаголовок на обложке
+    &5 {
+      @extend %font;
+      font-size: rem(17);
+
+      @include min-media('d') {
+        font-size: rem(23);
+      }
+    }
+
+    &6 {
+      @extend %font;
+      font-size: rem(13);
+    }
+  }
+
+  .cta {
+    @extend %fontH;
+    font-size: rem(32);
+
+    @include min-media('t') {
+      font-size: rem(48);
+    }
+
+    @include min-media('d') {
+      font-size: rem(78);
+      font-weight: 300;
+    }
+  }
+}

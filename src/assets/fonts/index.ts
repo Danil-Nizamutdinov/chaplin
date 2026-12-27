@@ -1,30 +1,15 @@
-// import localFont from 'next/font/local';
+import localFont from 'next/font/local';
 
-// export const unboundedFonts = localFont({
-//   src: [
-//     {
-//       path: './Unbounded-Bold.ttf',
-//       weight: '700',
-//     },
-//   ],
-//   variable: '--unbounded-fonts',
-// });
+export const interFonts = localFont({
+  src: './inter-regular.woff2',
+  weight: '400',
+  display: 'swap',
+  variable: '--inter-fonts',
+});
 
-// export const montserratFonts = localFont({
-//   display: 'swap',
-//   src: [
-//     {
-//       path: './Montserrat-Regular.ttf',
-//       weight: '400',
-//     },
-//     {
-//       path: './Montserrat-SemiBold.ttf',
-//       weight: '600',
-//     },
-//     {
-//       path: './Montserrat-Bold.ttf',
-//       weight: '700',
-//     },
-//   ],
-//   variable: '--montserrat-fonts',
-// });
+export const unboundedFonts = localFont({
+  src: './unbounded-light-regular.woff2',
+  weight: '300 400',
+  display: 'swap',
+  variable: '--unbounded-fonts',
+});
