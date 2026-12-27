@@ -1,6 +1,6 @@
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
-import { formatVisit } from '../model/date';
+import { formatVisit } from '@/shared/lib/date';
 import type { TBookingDetails } from '../model/types';
 
 type TBookingSummaryProps = {

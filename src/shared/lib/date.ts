@@ -1,4 +1,4 @@
-const timeZone = 'Europe/Moscow';
+export const timeZone = 'Europe/Moscow';
 const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone });
 const clock = new Intl.DateTimeFormat('ru-RU', { timeZone, hour: '2-digit', minute: '2-digit' });
 const day = new Intl.DateTimeFormat('ru-RU', { timeZone, day: 'numeric', month: 'long' });

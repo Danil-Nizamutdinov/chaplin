@@ -6,18 +6,18 @@ import { AuthPanel } from '@/shared/ui/auth-panel';
 import { Button, BUTTON_VARIANT } from '@/shared/ui/button';
 
 type TAdminReportProps = {
-  statistics: Pick<TStatistics, 'period' | 'metrics'>;
+  statistics: Pick<TStatistics, 'period' | 'range' | 'metrics'>;
 };
 
 export const AdminReport: FCClass<TAdminReportProps> = async ({ className, statistics }) => {
   const t = await getTranslation('admin-report');
   const common = await getTranslation('common');
   const header = await getTranslation('header');
-  const { period, metrics } = statistics;
+  const { period, range, metrics } = statistics;
 
   return (
     <AuthPanel title={t('title')} className={cx('pb-112', className)}>
-      <p className="t20 pt-3 text-grey-100">{t(`range.${period}`)}</p>
+      <p className="t20 pt-3 text-grey-100">{t('range', { range })}</p>
       <dl className="t18 mt-42 t:mt-39">
         {metrics.map(({ key, value }) => (
           <div
@@ -25,7 +25,7 @@ export const AdminReport: FCClass<TAdminReportProps> = async ({ className, stati
             className="flex min-h-62 items-center justify-between gap-12 border-t border-grey-400"
           >
             <dt className="text-grey-100">{common(`metrics.${key}`)}</dt>
-            <dd>{value}</dd>
+            <dd className="text-right wrap-anywhere">{value}</dd>
           </div>
         ))}
       </dl>

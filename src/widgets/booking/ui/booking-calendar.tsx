@@ -1,8 +1,9 @@
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
 import { ROUTE_PATH } from '@/app-layer/config/routes';
-import { addDays, formatDay, formatMonth, formatTime, type TAvailability } from '@/entities/booking';
+import type { TAvailability } from '@/entities/booking';
 import { IconsArray } from '@/shared/enums/icons';
+import { addDays, formatDay, formatMonth, formatTime } from '@/shared/lib/date';
 import { Button, BUTTON_SIZE, BUTTON_VARIANT } from '@/shared/ui/button';
 import { Icon } from '@/shared/ui/icon';
 import { ULink } from '@/shared/ui/link';

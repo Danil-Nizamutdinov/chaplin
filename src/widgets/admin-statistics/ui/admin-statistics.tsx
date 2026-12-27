@@ -22,7 +22,7 @@ export const AdminStatistics: FCClass<TAdminStatisticsProps> = ({ className, sta
   const header = useTranslation('header');
   const router = useRouter();
   const panelId = useId();
-  const { period, metrics, visits } = statistics;
+  const { period, range, metrics, visits } = statistics;
   const tabs = Object.values(PERIOD).map(value => ({ value, label: t(`periods.${value}`), panelId }));
 
   const changePeriod = (value: string) => {
@@ -47,7 +47,7 @@ export const AdminStatistics: FCClass<TAdminStatisticsProps> = ({ className, sta
             </div>
           ))}
         </dl>
-        <VisitsChart period={period} visits={visits} className="mt-62 d:mt-59" />
+        <VisitsChart period={period} range={range} visits={visits} className="mt-62 d:mt-59" />
         <Button
           href={getAdminPath(ROUTE_PATH.adminReport, period)}
           className={cx('mt-56 w-full', 't:mt-55 t:w-278', 'd:mt-54')}

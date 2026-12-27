@@ -4,9 +4,9 @@ import { metaObject } from '@/app-layer/config/meta';
 import { getBookingPath } from '@/app-layer/config/routes';
 import { requireRole } from '@/app-layer/lib/access';
 import { getBookingSelection, type TQuery } from '@/app-layer/lib/booking-return';
-import { getDay } from '@/entities/booking';
 import { getBookingCatalog } from '@/entities/booking/server';
 import { Role } from '@/entities/user';
+import { getDay } from '@/shared/lib/date';
 import { Breadcrumbs } from '@/widgets/breadcrumbs';
 import { Booking } from '@/widgets/booking';
 
