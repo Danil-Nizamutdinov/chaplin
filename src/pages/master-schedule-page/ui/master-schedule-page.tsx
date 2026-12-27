@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function MasterSchedulePage() {
-  const user = await requireRole(Role.master);
+  const user = await requireRole([Role.master, Role.admin]);
   const header = await getTranslation('header');
 
   return (

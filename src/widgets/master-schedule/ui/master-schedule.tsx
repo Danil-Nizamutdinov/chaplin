@@ -1,15 +1,20 @@
 import cx from 'classix';
 import { getTranslations as getTranslation } from 'next-intl/server';
 import { getMasterPath } from '@/app-layer/config/routes';
-import type { TUser } from '@/entities/user';
+import { Role, type TUser } from '@/entities/user';
 import { ULink } from '@/shared/ui/link';
 import { PageSection } from '@/shared/ui/page-section';
+import { SchedulePreview } from './schedule-preview';
 
 type TMasterScheduleProps = {
-  user: Pick<TUser, 'name' | 'masterId'>;
+  user: Pick<TUser, 'name' | 'masterId' | 'role'>;
 };
 
 export const MasterSchedule: FCClass<TMasterScheduleProps> = async ({ className, user }) => {
+  if (user.role === Role.admin) {
+    return <SchedulePreview className={cx('', className)} />;
+  }
+
   const header = await getTranslation('header');
   const t = await getTranslation('master-schedule');
 

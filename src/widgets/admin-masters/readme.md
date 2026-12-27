@@ -1,3 +1,0 @@
-# AdminMasters
-
-![AdminMasters](./screen.png)
