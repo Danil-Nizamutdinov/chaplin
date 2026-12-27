@@ -1,6 +1,6 @@
 import cx from 'classix';
 import { getTranslations as getTranslation } from 'next-intl/server';
-import { getBookingLoginPath } from '@/app-layer/config/routes';
+import { ROUTE_PATH } from '@/app-layer/config/routes';
 import { IconsArray } from '@/shared/enums/icons';
 import { Icon } from '@/shared/ui/icon';
 import { ULink } from '@/shared/ui/link';
@@ -10,9 +10,9 @@ export const BookingCta: FCClass = async ({ className }) => {
 
   return (
     <ULink
-      href={getBookingLoginPath()}
+      href={ROUTE_PATH.booking}
       className={cx(
-        'cta min-h-106 justify-between gap-8 border-t border-grey-400',
+        'cta mx-container min-h-106 justify-between gap-8 border-t border-grey-400',
         't:min-h-150',
         className,
       )}

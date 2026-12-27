@@ -81,6 +81,15 @@ export { metadata };
 export default ServicesPage;
 ```
 
+## Page Composition and Layer Responsibilities
+
+- A page owns metadata, route parameters, access checks, redirects, data loading, and widget composition. Render only widgets inside a single `<main>`. Pass data and navigation values as props.
+- Keep all layout and styling inside widgets. Pages must not contain headings, containers, grids, forms, buttons, links, or `className` props. Render `Breadcrumbs` as a separate widget.
+- A widget owns a complete section, including its heading, responsive spacing, and controls. Compose independent widgets at page level. Do not import one widget into another.
+- Keep user actions and interactive workflows such as sign-in and registration in `features`. Keep reusable domain components such as `MasterCard`, `MasterGrid`, and `ServiceList` in `entities`.
+- Put reusable presentation and layout components such as `PageSection` and `AuthPanel` in `shared/ui`. Pass content through props and `children`. Use these components inside widgets.
+- Keep helpers and components used by only one widget private to its module.
+
 ## Translations
 
 - Store translations in `src/data/<locale>/`. Name each JSON file after the page or feature that uses it. For example, put Russian translations for the favorites page in `src/data/ru/favorites.json`.
@@ -92,11 +101,21 @@ In async Server Components, call `await getTranslation` inside the component.
 
 ```tsx
 import { getTranslations as getTranslation } from 'next-intl/server';
+import { getMasters } from '@/entities/catalog';
+import { BookingCta } from '@/widgets/booking-cta';
+import { Breadcrumbs } from '@/widgets/breadcrumbs';
+import { Masters } from '@/widgets/masters';
 
-export default async function FavoritesPage() {
-  const t = await getTranslation('favorites');
+export default async function MastersPage() {
+  const [masters, t] = await Promise.all([getMasters(), getTranslation('common')]);
 
-  return <h1 className="h1">{t('title')}</h1>;
+  return (
+    <main>
+      <Breadcrumbs current={t('masters')} />
+      <Masters masters={masters} />
+      <BookingCta />
+    </main>
+  );
 }
 ```
 

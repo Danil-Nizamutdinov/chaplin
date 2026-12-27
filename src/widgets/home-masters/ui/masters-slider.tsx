@@ -6,8 +6,8 @@ import { useTranslations as useTranslation } from 'next-intl';
 import { A11y, Keyboard } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { TMaster } from '@/entities/catalog';
+import { MasterCard } from '@/entities/master';
 import { MEDIA_SIZES } from '@/shared/enums';
-import { MasterCard } from './master-card';
 
 type TMastersSliderProps = {
   masters: TMaster[];

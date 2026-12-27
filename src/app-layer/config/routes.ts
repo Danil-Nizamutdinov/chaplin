@@ -1,3 +1,5 @@
+import { Role } from '@/entities/user';
+
 export const ROUTE_PATH = {
   home: '/',
   studio: '/#studio',
@@ -9,6 +11,8 @@ export const ROUTE_PATH = {
   register: '/register/',
   registerSuccess: '/register/success/',
   teamLogin: '/team/login/',
+  signIn: '/api/auth/sign-in/email/',
+  signUp: '/api/auth/sign-up/email/',
 
   booking: '/booking/',
   bookingConfirm: '/booking/confirm/',
@@ -28,11 +32,20 @@ export const ROUTE_PATH = {
 
 export const getMasterPath = (id: string) => `${ROUTE_PATH.masters}${encodeURIComponent(id)}/`;
 
-export const getLoginPath = (redirect: string) => `${ROUTE_PATH.login}?${new URLSearchParams({ redirect })}`;
+export const ROLE_HOME = {
+  [Role.client]: ROUTE_PATH.account,
+  [Role.master]: ROUTE_PATH.masterSchedule,
+  [Role.admin]: ROUTE_PATH.adminMasters,
+} as const satisfies Record<Role, string>;
 
-export const getBookingLoginPath = (selection: { service?: string; master?: string } = {}) => {
-  const query = new URLSearchParams(selection).toString();
-  return getLoginPath(query ? `${ROUTE_PATH.booking}?${query}` : ROUTE_PATH.booking);
+export const withRedirect = (path: string, redirect?: string) =>
+  redirect ? `${path}?${new URLSearchParams({ redirect })}` : path;
+
+export const getBookingPath = ({ service, master }: { service?: string; master?: string } = {}) => {
+  const query = new URLSearchParams();
+  if (service) query.set('service', service);
+  if (master) query.set('master', master);
+  return query.size ? `${ROUTE_PATH.booking}?${query}` : ROUTE_PATH.booking;
 };
 
 export const getPhoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;

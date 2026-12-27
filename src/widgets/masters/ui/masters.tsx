@@ -4,8 +4,9 @@ import { useId, useState } from 'react';
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
 import type { TMaster } from '@/entities/catalog';
+import { MasterGrid } from '@/entities/master';
+import { PageSection } from '@/shared/ui/page-section';
 import { Tabs } from '@/shared/ui/tabs';
-import { MasterGrid } from './master-grid';
 
 type TMastersProps = {
   masters: TMaster[];
@@ -25,10 +26,16 @@ export const Masters: FCClass<TMastersProps> = ({ className, masters }) => {
   const review = visible.flatMap(master => master.reviews).find(item => item.text);
 
   return (
-    <section className={cx('', className)} aria-label={common('masters')}>
-      <Tabs label={t('specialties')} items={tabs} value={specialty} onChange={setSpecialty} />
+    <PageSection title={common('masters')} className={cx('pb-52', 't:pb-87', 'd:pb-86', className)}>
+      <Tabs
+        label={t('specialties')}
+        items={tabs}
+        value={specialty}
+        onChange={setSpecialty}
+        className="mt-47 t:mt-49 d:mt-55"
+      />
       <div id={panelId} role="tabpanel" aria-label={specialty ? t(specialty) : common('all')} className="mt-32">
-        <MasterGrid masters={visible} className="grid-cols-1 t:grid-cols-2 d:grid-cols-4" />
+        <MasterGrid masters={visible} />
         {review?.text && (
           <section
             className={cx(
@@ -53,6 +60,6 @@ export const Masters: FCClass<TMastersProps> = ({ className, masters }) => {
           </section>
         )}
       </div>
-    </section>
+    </PageSection>
   );
 };

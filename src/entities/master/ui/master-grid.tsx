@@ -11,7 +11,7 @@ export const MasterGrid: FCClass<TMasterGridProps> = ({ className, masters }) =>
   const t = useTranslation('masters');
 
   return (
-    <ul className={cx('grid gap-x-16 gap-y-36', className)}>
+    <ul className={cx('grid grid-cols-1 gap-x-16 gap-y-36', 't:grid-cols-2', 'd:grid-cols-4', className)}>
       {masters.map(master => (
         <li key={master.id} className="min-w-0">
           <MasterCard master={master} />

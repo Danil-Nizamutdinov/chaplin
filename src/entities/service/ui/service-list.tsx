@@ -1,6 +1,6 @@
 import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
-import { getBookingLoginPath } from '@/app-layer/config/routes';
+import { getBookingPath } from '@/app-layer/config/routes';
 import type { TService } from '@/entities/catalog';
 import { ServiceRow } from '@/shared/ui/service-row';
 
@@ -18,7 +18,7 @@ export const ServiceList: FCClass<TServiceListProps> = ({ className, services, m
       {services.map(service => (
         <li key={service.id}>
           <ServiceRow
-            href={getBookingLoginPath(master ? { service: service.id, master } : { service: service.id })}
+            href={getBookingPath({ service: service.id, master })}
             title={service.name}
             duration={common('duration', { minutes: service.durationMinutes })}
             price={common('priceFrom', { price: service.priceFrom })}

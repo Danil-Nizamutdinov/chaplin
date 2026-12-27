@@ -1,8 +1,7 @@
 import { ROUTE_PATH } from '@/app-layer/config/routes';
-import type { Role } from '@/generated/prisma/enums';
+import type { TUser } from '@/entities/user';
 
-export type THeaderAccount = {
-  role: Role;
+export type THeaderAccount = Pick<TUser, 'role'> & {
   logoutAction: () => Promise<void>;
 };
 

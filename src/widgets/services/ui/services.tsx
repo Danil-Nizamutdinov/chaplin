@@ -5,9 +5,10 @@ import cx from 'classix';
 import { useTranslations as useTranslation } from 'next-intl';
 import shaveImage from '@/assets/img/service-shave.png';
 import type { TService } from '@/entities/catalog';
+import { ServiceList } from '@/entities/service';
+import { PageSection } from '@/shared/ui/page-section';
 import { Picture } from '@/shared/ui/picture';
 import { Tabs } from '@/shared/ui/tabs';
-import { ServiceList } from './service-list';
 
 type TServicesProps = {
   services: TService[];
@@ -28,8 +29,15 @@ export const Services: FCClass<TServicesProps> = ({ className, services }) => {
   const visible = services.filter(service => !categoryId || service.category.id === categoryId);
 
   return (
-    <section className={cx('', className)} aria-label={common('services')}>
-      <Tabs label={t('categories')} items={tabs} value={categoryId} onChange={setCategoryId} />
+    <PageSection title={common('services')} className={cx('pb-55', 't:pb-91', className)}>
+      <p className="t2 mt-12 text-grey-100 d:mt-16">{t('pricing')}</p>
+      <Tabs
+        label={t('categories')}
+        items={tabs}
+        value={categoryId}
+        onChange={setCategoryId}
+        className="mt-44"
+      />
       <div
         id={panelId}
         role="tabpanel"
@@ -44,6 +52,6 @@ export const Services: FCClass<TServicesProps> = ({ className, services }) => {
         </div>
         <ServiceList services={visible} className="d:w-15/28 d:self-start" />
       </div>
-    </section>
+    </PageSection>
   );
 };

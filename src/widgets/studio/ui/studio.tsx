@@ -20,7 +20,7 @@ export const Studio: FCClass<TStudioProps> = async ({ className, mastersCount, s
     <section
       id="studio"
       className={cx(
-        'flex min-h-414 flex-col justify-between gap-32 bg-black-400 px-16 pt-35 pb-20',
+        'mt-24 flex min-h-414 flex-col justify-between gap-32 bg-black-400 px-16 pt-35 pb-20',
         't:mx-24 t:min-h-378 t:px-24 t:pt-25 t:pb-28',
         'd:min-h-436 d:px-44 d:pt-12',
         className,

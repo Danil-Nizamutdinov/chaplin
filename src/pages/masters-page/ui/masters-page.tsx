@@ -17,11 +17,8 @@ export default async function MastersPage() {
   return (
     <main>
       <Breadcrumbs current={t('masters')} />
-      <div className="container pt-34 t:pt-47 d:pt-63">
-        <h1 className="h1">{t('masters')}</h1>
-        <Masters masters={masters} className="mt-47 t:mt-49 d:mt-55" />
-        <BookingCta className="mt-52 t:mt-87 d:mt-86" />
-      </div>
+      <Masters masters={masters} />
+      <BookingCta />
     </main>
   );
 }

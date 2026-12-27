@@ -1,7 +1,7 @@
 import cx from 'classix';
 import { getTranslations as getTranslation } from 'next-intl/server';
 import { metaObject } from '@/app-layer/config/meta';
-import { getBookingLoginPath, ROUTE_PATH } from '@/app-layer/config/routes';
+import { ROUTE_PATH } from '@/app-layer/config/routes';
 import heroImage from '@/assets/img/hero-haircut.png';
 import { IconsArray } from '@/shared/enums/icons';
 import { Button } from '@/shared/ui/button';
@@ -29,7 +29,7 @@ export const Hero: FCClass = async ({ className }) => {
           <Icon icon={IconsArray.logoHero} className="aspect-1318/184 h-auto w-full" aria-hidden />
         </h1>
         <p className="t5 mx-auto mt-auto max-w-250 text-center d:max-w-330">{t('tagline')}</p>
-        <Button href={getBookingLoginPath()} className="t:hidden">
+        <Button href={ROUTE_PATH.booking} className="t:hidden">
           {common('book')}
         </Button>
         <div className="absolute inset-x-container bottom-26 hidden items-end justify-between t:flex">
