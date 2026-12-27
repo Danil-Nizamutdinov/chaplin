@@ -124,22 +124,18 @@ export async function createBooking(clientId: string, request: TBookingRequest) 
   });
 }
 
-export async function getClientBooking(id: string, clientId: string) {
-  const visit = await prisma.booking.findFirst({
-    where: { id, clientId },
-    select: {
-      master: { select: { name: true, category: { select: { name: true } } } },
-      startsAt: true,
-      endsAt: true,
-      totalPrice: true,
-      items: {
-        orderBy: { position: 'asc' },
-        select: { serviceId: true, name: true, price: true, durationMinutes: true },
-      },
-    },
-  });
-  if (!visit) return null;
+const summarySelect = {
+  master: { select: { name: true, category: { select: { name: true } } } },
+  startsAt: true,
+  endsAt: true,
+  totalPrice: true,
+  items: {
+    orderBy: { position: 'asc' },
+    select: { serviceId: true, name: true, price: true, durationMinutes: true },
+  },
+} satisfies Prisma.BookingSelect;
 
+function toSummary(visit: Prisma.BookingGetPayload<{ select: typeof summarySelect }>) {
   return {
     startsAt: visit.startsAt.toISOString(),
     details: {
@@ -148,6 +144,45 @@ export async function getClientBooking(id: string, clientId: string) {
       totalPrice: visit.totalPrice,
       durationMinutes: (visit.endsAt.getTime() - visit.startsAt.getTime()) / 60_000,
     },
+  };
+}
+
+export async function getClientBooking(id: string, clientId: string) {
+  const visit = await prisma.booking.findFirst({ where: { id, clientId }, select: summarySelect });
+  return visit ? toSummary(visit) : null;
+}
+
+export async function getClientVisits(clientId: string, history: boolean) {
+  const now = new Date();
+  const { bonusAccount, bookings } = await prisma.user.findUniqueOrThrow({
+    where: { id: clientId },
+    select: {
+      bonusAccount: { select: { balance: true } },
+      bookings: {
+        where: history
+          ? { OR: [{ status: BookingStatus.completed }, { endsAt: { lte: now } }] }
+          : { status: BookingStatus.confirmed, endsAt: { gt: now } },
+        orderBy: { startsAt: history ? 'desc' : 'asc' },
+        select: {
+          ...summarySelect,
+          id: true,
+          status: true,
+          bonusPoints: true,
+          review: { select: { bookingId: true } },
+        },
+      },
+    },
+  });
+
+  return {
+    balance: bonusAccount?.balance ?? 0,
+    visits: bookings.map(visit => ({
+      ...toSummary(visit),
+      id: visit.id,
+      completed: visit.status === BookingStatus.completed,
+      bonusPoints: visit.bonusPoints,
+      reviewed: Boolean(visit.review),
+    })),
   };
 }
 

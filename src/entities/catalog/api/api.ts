@@ -77,7 +77,7 @@ export async function getMasters({ specialty, service, id }: TMasterFilters & { 
         take: id ? 5 : 1,
         select: {
           client: { select: { name: true } },
-          review: { select: { rating: true, text: true } },
+          review: { select: { rating: true, text: true, createdAt: true } },
           items: { orderBy: { position: 'asc' }, select: { name: true } },
         },
       },
@@ -90,7 +90,9 @@ export async function getMasters({ specialty, service, id }: TMasterFilters & { 
     priceFrom: prices[0].price,
     reviews: bookings.map(({ client, review, items }) => ({
       author: client.name.trim().split(/\s+/)[0],
-      ...review,
+      text: review?.text,
+      rating: review?.rating,
+      createdAt: review?.createdAt.toISOString(),
       services: items.map(item => item.name),
     })),
   }));

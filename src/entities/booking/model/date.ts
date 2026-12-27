@@ -9,6 +9,7 @@ const weekday = new Intl.DateTimeFormat('ru-RU', { timeZone, weekday: 'short' })
 export const getDay = (date = new Date()) => calendar.format(date);
 export const dayStart = (date: string) => new Date(`${date}T00:00:00+03:00`);
 export const addDays = (date: string, count: number) => getDay(new Date(dayStart(date).getTime() + count * 86_400_000));
+export const formatVisitDate = (date: Date) => day.format(date);
 export const formatTime = (iso: string) => clock.format(new Date(iso));
 export const formatMonth = (date: string) => `${month.format(dayStart(date))} ${date.slice(0, 4)}`;
 export const formatDay = (date: string) => {
@@ -19,7 +20,7 @@ export const formatDay = (date: string) => {
 export const formatVisit = (iso: string, minutes: number) => {
   const start = new Date(iso);
   const end = new Date(start.getTime() + minutes * 60_000);
-  return `${day.format(start)}, ${clock.format(start)} – ${clock.format(end)}`;
+  return `${formatVisitDate(start)}, ${clock.format(start)} – ${clock.format(end)}`;
 };
 
 export const formatScheduleDate = (date: string) => {

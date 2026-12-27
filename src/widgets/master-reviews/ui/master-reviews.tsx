@@ -22,8 +22,8 @@ export const MasterReviews: FCClass<TMasterReviewsProps> = async ({ className, r
       <h2 className="h2">{common('reviews')}</h2>
       <div className="t2 mt-47 grid gap-32 t:mt-41 t:grid-cols-2 d:mt-32 d:grid-cols-3">
         {reviews.map(review => (
-          <figure key={`${review.author}-${review.text}`}>
-            <figcaption className="text-beige-100">
+          <figure key={`${review.createdAt}-${review.author}`}>
+            <figcaption className="text-beige-100 wrap-anywhere">
               {review.author}
               {review.rating && (
                 <>

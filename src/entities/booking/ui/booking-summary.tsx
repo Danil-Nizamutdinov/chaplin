@@ -6,9 +6,18 @@ import type { TBookingDetails } from '../model/types';
 type TBookingSummaryProps = {
   details: TBookingDetails;
   startsAt?: string;
+  title?: string;
+  bonusPoints?: number | null;
 };
 
-export const BookingSummary: FCClass<TBookingSummaryProps> = ({ className, details, startsAt, children }) => {
+export const BookingSummary: FCClass<TBookingSummaryProps> = ({
+  className,
+  details,
+  startsAt,
+  title,
+  bonusPoints,
+  children,
+}) => {
   const t = useTranslation('booking');
   const common = useTranslation('common');
   const { master, items, durationMinutes, totalPrice } = details;
@@ -22,9 +31,14 @@ export const BookingSummary: FCClass<TBookingSummaryProps> = ({ className, detai
         className,
       )}
     >
-      <h2 className="h4 flex min-h-24 items-center">{t('summary')}</h2>
+      <h2 className="h4 flex min-h-24 items-center">{title ?? t('summary')}</h2>
       <div className="mt-26 border-b border-grey-400 pb-23">
-        <p className="t2 flex min-h-24 items-center">{master.name}</p>
+        <div className="t2 flex min-h-24 flex-wrap items-center justify-between gap-8">
+          <p>{master.name}</p>
+          {bonusPoints != null && (
+            <p className="text-beige-100">{t('points', { count: bonusPoints })}</p>
+          )}
+        </div>
         <p className="t4 mt-5 flex min-h-20 items-center text-grey-100">{master.category}</p>
       </div>
       <ul className="t19 border-b border-grey-400 pt-14 pb-19">

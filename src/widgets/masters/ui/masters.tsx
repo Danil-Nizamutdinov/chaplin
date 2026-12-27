@@ -23,7 +23,10 @@ export const Masters: FCClass<TMastersProps> = ({ className, masters }) => {
     ...Array.from(specialties, value => ({ value, label: t(value), panelId })),
   ];
   const visible = masters.filter(master => !specialty || master.category.specialty === specialty);
-  const review = visible.flatMap(master => master.reviews).find(item => item.text);
+  const [review] = visible
+    .flatMap(master => master.reviews)
+    .filter(item => item.text)
+    .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));
 
   return (
     <PageSection title={common('masters')} className={cx('pb-52', 't:pb-87', 'd:pb-86', className)}>
@@ -46,8 +49,8 @@ export const Masters: FCClass<TMastersProps> = ({ className, masters }) => {
           >
             <h2 className="h2">{common('reviews')}</h2>
             <figure className="mt-39 t:mt-45 d:mt-30">
-              <blockquote className="t14">{common('quote', { text: review.text })}</blockquote>
-              <figcaption className="t2 mt-27 text-grey-100 t:mt-35 d:mt-29">
+              <blockquote className="t14 wrap-anywhere">{common('quote', { text: review.text })}</blockquote>
+              <figcaption className="t2 mt-27 text-grey-100 wrap-anywhere t:mt-35 d:mt-29">
                 {review.author}
                 {review.services.length > 0 && (
                   <>
