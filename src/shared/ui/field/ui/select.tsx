@@ -22,7 +22,7 @@ export const Select: FCClass<TSelectProps> = ({ className, label, error, id, dis
         disabled={disabled}
         aria-invalid={error ? true : props['aria-invalid']}
         aria-describedby={cx(props['aria-describedby'], error && `${selectId}-error`) || undefined}
-        className="w-full min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-28 text-base/22 outline-none disabled:cursor-not-allowed scheme-dark"
+        className="t9 w-full min-w-0 cursor-pointer appearance-none truncate bg-transparent pr-28 outline-none disabled:cursor-not-allowed scheme-dark"
       >
         {children}
       </select>

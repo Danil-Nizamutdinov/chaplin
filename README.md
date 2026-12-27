@@ -16,7 +16,7 @@ npm run dev
 
 При установке зависимостей автоматически создаётся Prisma Client. Перед коммитом Husky запускает `npm run lint` и `npm run build`.
 
-Главная страница открывается на [localhost:3000](http://localhost:3000). Она остаётся пустой, пока в `app/[locale]/(builder)/page.tsx` не переданы блоки через `content`.
+Главная страница открывается на [localhost:3000](http://localhost:3000).
 
 ## Структура проекта
 
@@ -27,7 +27,7 @@ npm run dev
 ├── prisma/             # Схема, миграции и демонстрационные данные
 ├── public/             # Статические файлы
 ├── src/
-│   ├── app-layer/      # Конфигурация блоков, схемы и макет приложения
+│   ├── app-layer/      # Общий макет и настройки метаданных
 │   ├── assets/         # Шрифты, стили, изображения и SVG
 │   ├── data/           # JSON-файлы локализации
 │   ├── entities/       # Запросы к каталогу и схемы фильтров
@@ -88,19 +88,15 @@ npm run dev
 
 ```text
 app/[locale]/
-├── (builder)/
-│   ├── [...slug]/page.tsx   # Неизвестные адреса возвращают 404
-│   ├── layout.tsx           # Общий макет
-│   └── page.tsx             # Главная страница
-├── layout.tsx               # Локализация и глобальные стили
+├── [...slug]/page.tsx       # Неизвестные адреса возвращают 404
+├── page.tsx                 # Главная страница
+├── layout.tsx               # AppLayout, локализация и глобальные стили
 └── not-found.tsx            # Страница 404
 ```
 
-Для группы страниц с общим макетом можно создать папку `(static-page)` и добавить в неё `layout.tsx`. Скобки исключают имя папки из URL. Например, `app/[locale]/(static-page)/terms/page.tsx` соответствует адресу `/terms`.
+Маршрут импортирует компонент из `src/pages/<name>-page`. Страница собирает виджеты внутри `<main>`. Общие шапку, меню и подвал подключает `AppLayout`.
 
-## Блоки и схемы Valibot
-
-Компонент `BuilderPage` в `src/pages/builder.tsx` принимает массив блоков с полями `type`, `uuid` и `data`. В качестве примера структуры виджета используйте `src/widgets/example`. Компоненты регистрируются в `src/app-layer/config/block-component.tsx`, схемы данных в `src/app-layer/config/block-schema.tsx`.
+## Схемы Valibot
 
 Общие схемы находятся в `src/shared/model/schemas`. Пример из `link.ts` описывает необязательные поля ссылки.
 

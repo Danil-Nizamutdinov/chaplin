@@ -20,7 +20,7 @@ export const Input: FCClass<TInputProps> = ({ className, label, error, id, disab
         disabled={disabled}
         aria-invalid={error ? true : props['aria-invalid']}
         aria-describedby={cx(props['aria-describedby'], error && `${inputId}-error`) || undefined}
-        className="w-full min-w-0 bg-transparent text-base/22 outline-none placeholder:text-grey-100 disabled:cursor-not-allowed"
+        className="t9 w-full min-w-0 bg-transparent outline-none placeholder:text-grey-100 disabled:cursor-not-allowed"
       />
     </Field>
   );

@@ -29,7 +29,7 @@ export const Field: FCClass<TFieldLayoutProps> = ({
       {children}
     </label>
     {error && (
-      <span id={`${id}-error`} role="alert" className="mt-12 block text-sm/19 text-red-100">
+      <span id={`${id}-error`} role="alert" className="t10 mt-12 block text-red-100">
         {error}
       </span>
     )}

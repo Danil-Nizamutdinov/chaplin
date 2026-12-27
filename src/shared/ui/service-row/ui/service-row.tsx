@@ -1,7 +1,7 @@
 import cx from 'classix';
 import { IconsArray } from '@/shared/enums/icons';
-import { Link } from '@/shared/lib/i18n/navigation';
 import { Icon } from '@/shared/ui/icon';
+import { LINK_SIZE, ULink } from '@/shared/ui/link';
 
 type TServiceRowProps = {
   title: string;
@@ -22,11 +22,11 @@ export const ServiceRow: FCClass<TServiceRowProps> = ({ className, title, durati
   }
 
   return (
-    <Link
+    <ULink
       href={href}
+      size={LINK_SIZE.auto}
       className={cx(
-        'flex min-h-84 items-center gap-16 border-t border-grey-400 py-12',
-        'transition-colors hover:text-beige-100 focus-visible:text-beige-100',
+        'min-h-84 gap-16 border-t border-grey-400 py-12',
         't:min-h-92',
         className,
       )}
@@ -37,6 +37,6 @@ export const ServiceRow: FCClass<TServiceRowProps> = ({ className, title, durati
       </span>
       <span className="t2 whitespace-nowrap">{price}</span>
       <Icon icon={IconsArray.arrow} width={20} height={20} aria-hidden className="-rotate-135" />
-    </Link>
+    </ULink>
   );
 };

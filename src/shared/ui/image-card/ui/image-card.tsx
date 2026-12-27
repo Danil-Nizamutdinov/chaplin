@@ -42,8 +42,8 @@ export const ImageCard: FCClass<TImageCardProps> = ({
           )}
         />
       </span>
-      <span className="mt-19 block text-[1.0625rem]">{title}</span>
-      <span className="mt-7 block text-sm/19 text-grey-100">{caption}</span>
+      <span className="t11 mt-19 block">{title}</span>
+      <span className="t10 mt-7 block text-grey-100">{caption}</span>
     </>
   );
 
