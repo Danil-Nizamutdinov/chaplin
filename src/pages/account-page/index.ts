@@ -1,1 +1,1 @@
-export { default, metadata } from './ui/account-page';
+export { default, AccountHistoryPage, metadata } from './ui/account-page';

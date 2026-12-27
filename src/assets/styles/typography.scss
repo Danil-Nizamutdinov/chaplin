@@ -123,6 +123,11 @@
         font-size: rem(24);
       }
     }
+
+    &10 {
+      @extend %fontH;
+      font-size: rem(52);
+    }
   }
 
   .t {

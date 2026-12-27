@@ -25,6 +25,7 @@ export const ROUTE_PATH = {
   accountHistory: '/account/history/',
   review: '/account/review/',
   reviewSuccess: '/account/review/success/',
+  createReview: '/api/reviews/',
 
   masterSchedule: '/master/schedule/',
   completeVisit: '/api/booking/complete/',
@@ -57,5 +58,11 @@ export const getBookingPath = ({ service, master }: { service?: string; master?:
 
 export const getBookingSuccessPath = (id: string) =>
   `${ROUTE_PATH.bookingSuccess}?${new URLSearchParams({ id })}`;
+
+export const getReviewPath = (bookingId: string) =>
+  `${ROUTE_PATH.review}?${new URLSearchParams({ bookingId })}`;
+
+export const getReviewSuccessPath = (bookingId: string) =>
+  `${ROUTE_PATH.reviewSuccess}?${new URLSearchParams({ bookingId })}`;
 
 export const getPhoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;
