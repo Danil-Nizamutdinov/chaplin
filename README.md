@@ -1,24 +1,28 @@
 # Chaplin
 
-Проект на Next.js, TypeScript, Tailwind CSS и Valibot.
+Проект на Next.js, TypeScript, Tailwind CSS и Valibot. Для работы с PostgreSQL используется Prisma.
 
 ## Установка и запуск
 
-Версия Node.js указана в `.nvmrc`.
+Версия Node.js указана в `.nvmrc`. Для новой установки создайте в PostgreSQL базу `chaplin` и укажите в `.env` строку `DATABASE_URL` по образцу из `.env.example`. Проверьте имя пользователя, пароль и порт. Если `.env` уже настроен, сохраните его.
 
 ```bash
 npm ci
+npm run db:check
 npm run dev
 ```
 
-Главная страница открывается на [localhost:3000](http://localhost:3000). Она остаётся пустой, пока в `app/[locale]/(builder)/page.tsx` не переданы блоки через `content`. Для запуска достаточно локальных файлов.
+При установке зависимостей автоматически создаётся Prisma Client. Перед коммитом Husky запускает `npm run lint` и `npm run build`.
+
+Главная страница открывается на [localhost:3000](http://localhost:3000). Она остаётся пустой, пока в `app/[locale]/(builder)/page.tsx` не переданы блоки через `content`.
 
 ## Структура проекта
 
 ```text
 ├── .husky/             # Git-хуки
 ├── app/[locale]/       # Маршруты и макеты Next.js
-├── cli/                # Генератор SVG-спрайта
+├── cli/                # Проверка базы данных и генератор SVG-спрайта
+├── prisma/             # Схема базы данных
 ├── public/             # Статические файлы
 ├── src/
 │   ├── app-layer/      # Конфигурация блоков, схемы и макет приложения
@@ -35,6 +39,7 @@ npm run dev
 | Команда | Назначение |
 | --- | --- |
 | `npm run dev` | Запуск сервера разработки |
+| `npm run db:check` | Проверка подключения через Prisma и вывод имени базы |
 | `npm run build` | Сборка приложения |
 | `npm start` | Запуск собранного проекта |
 | `npm run lint` | Проверка TypeScript и TSX через ESLint |
@@ -46,10 +51,11 @@ npm run dev
 
 ## Окружение
 
-При необходимости скопируйте `.env.example` в `.env`.
+Локальные настройки хранятся в `.env`. В `.env.example` оставляйте только примеры без реальных паролей.
 
 | Переменная | Назначение |
 | --- | --- |
+| `DATABASE_URL` | Строка подключения к PostgreSQL для сервера и Prisma CLI |
 | `DEBUG` | Флаг отладки |
 | `VALIDATION_LOG_ENABLED` | Запись отчётов о проверке данных в `logs/api-*.log` |
 | `VALIDATION_TERMINAL_LOG_ENABLED` | Вывод отчётов в терминал |
